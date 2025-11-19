@@ -1,0 +1,60 @@
+body.dark-mode {
+    background-color: #121212;
+    color: #fff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+    padding: 20px;
+}
+
+input, button {
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+    border: none;
+}
+
+input {
+    width: 200px;
+}
+
+button {
+    background-color: #1f1f1f;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #3c3c3c;
+}
+
+.student-card {
+    background-color: #1f1f1f;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 10px;
+}
+
+.student-card img {
+    width: 100px;
+    border-radius: 50%;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+table, th, td {
+    border: 1px solid #444;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+}

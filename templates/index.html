@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Student | Online Exam Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* ---------- Dark Modern Styling ---------- */
+        body {
+            background-color: #0e0e0e;
+            color: #f2f2f2;
+            font-family: "Segoe UI", sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            background-color: #1a1a1a;
+            border-radius: 16px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+            padding: 30px 40px;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #00bcd4;
+            letter-spacing: 1px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="file"],
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background-color: #2b2b2b;
+            color: #f1f1f1;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: #b5b5b5;
+        }
+
+        input[type="file"] {
+            background-color: #2b2b2b;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        h3 {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #00bcd4;
+        }
+
+        .subjects {
+            background-color: #252525;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .subject-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .subject-row input[type="text"] {
+            flex: 2;
+        }
+
+        .subject-row input[type="number"] {
+            flex: 1;
+        }
+
+        button {
+            background: linear-gradient(135deg, #00bcd4, #0097a7);
+            color: white;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #26c6da, #00acc1);
+            transform: scale(1.03);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 13px;
+            color: #aaa;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🧾 Add Student Details</h1>
+        <form method="POST" enctype="multipart/form-data">
+            
+            <label>Full Name</label>
+            <input type="text" name="name" placeholder="Enter full name" required>
+
+            <label>Date of Birth</label>
+            <input type="date" name="dob" required>
+
+            <label>Roll Number</label>
+            <input type="text" name="roll" placeholder="Example: 12CBC" required>
+
+            <label>Upload Profile Photo</label>
+            <input type="file" name="photo" accept="image/*" required>
+
+            <h3>Subjects & Marks (Max 6)</h3>
+            <div class="subjects">
+                {% for i in range(1,7) %}
+                <div class="subject-row">
+                    <input type="text" name="subject{{i}}" placeholder="Subject {{i}}">
+                    <input type="number" name="marks{{i}}" placeholder="Marks" min="0" max="100">
+                </div>
+                {% endfor %}
+            </div>
+
+            <button type="submit">Save Student</button>
+        </form>
+
+        <footer>Online Exam Result Management System</footer>
+    </div>
+</body>
+</html>

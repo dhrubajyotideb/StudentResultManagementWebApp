@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="dark-mode">
+    <div class="container">
+        <h1>Student Result</h1>
+        <form method="POST">
+            <input type="text" name="roll" placeholder="Roll Number" required>
+            <input type="date" name="dob" placeholder="DOB" required>
+            <button type="submit">View Result</button>
+        </form>
+
+        {% for student in students %}
+            <div class="student-card">
+                <img src="{{ url_for('static', filename='uploads/' + student.photo) }}" alt="Profile Photo">
+                <h2>{{ student.name }}</h2>
+                <p>Roll Number: {{ student.roll_number }}</p>
+                <p>DOB: {{ student.dob }}</p>
+
+                <table>
+                    <tr><th>Subject</th><th>Marks</th></tr>
+                    {% for sub in student.subjects %}
+                    <tr>
+                        <td>{{ sub.name }}</td>
+                        <td>{{ sub.marks }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
